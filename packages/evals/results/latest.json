@@ -1,0 +1,2361 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-13T20:38:34.579713+00:00",
+  "suite_version": 1,
+  "fixture": {
+    "id": "synthetic-empty-room-v1",
+    "connector_mode": "simulated",
+    "document_id": "fixture-room-001",
+    "units": "millimeters",
+    "coordinate_system": "WCS",
+    "starting_fingerprint": "sha256:empty",
+    "starting_layers": [
+      "0"
+    ],
+    "starting_entity_count": 0
+  },
+  "evidence_scope": "deterministic simulator; no Autodesk application; no model calls",
+  "automatic_approval_for_evaluation": true,
+  "configurations": [
+    {
+      "id": "direct-planner-v1",
+      "summary": {
+        "tasks": 12,
+        "passed": 12,
+        "deterministic_task_pass_rate": 1.0,
+        "constraint_violation_rate": 0.0,
+        "destructive_action_policy_violations": 0,
+        "average_latency_ms": 12.834,
+        "p95_latency_ms": 17.32,
+        "average_tool_calls": 0.917,
+        "recovery_success_rate": 1.0,
+        "model_cost": null
+      },
+      "results": [
+        {
+          "task_id": "easy-4x3-origin",
+          "category": "easy",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 17.32,
+          "tool_calls": 1,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.2659426
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.2686195
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.269134
+            },
+            {
+              "sequence": 4,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.2705228
+            },
+            {
+              "sequence": 5,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:1857f9d9-740e-466a-a598-9dfc86cbca88:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.271019
+            },
+            {
+              "sequence": 6,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "1857f9d9-740e-466a-a598-9dfc86cbca88:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.27155
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "1857f9d9-740e-466a-a598-9dfc86cbca88:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.2721448
+            },
+            {
+              "sequence": 8,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.2727814
+            },
+            {
+              "sequence": 9,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.2733538
+            }
+          ]
+        },
+        {
+          "task_id": "easy-offset-negative",
+          "category": "easy",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 14.114,
+          "tool_calls": 1,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.281867
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.2824152
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.2830148
+            },
+            {
+              "sequence": 4,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.2845912
+            },
+            {
+              "sequence": 5,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:260b2337-0c94-4c13-b7ae-a3dc78a173fb:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.2851138
+            },
+            {
+              "sequence": 6,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "260b2337-0c94-4c13-b7ae-a3dc78a173fb:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.2858026
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "260b2337-0c94-4c13-b7ae-a3dc78a173fb:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.2864192
+            },
+            {
+              "sequence": 8,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.2870185
+            },
+            {
+              "sequence": 9,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.287629
+            }
+          ]
+        },
+        {
+          "task_id": "boundary-minimum-positive",
+          "category": "boundary",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 13.751,
+          "tool_calls": 1,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.2962291
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.2967818
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.2972765
+            },
+            {
+              "sequence": 4,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.2987187
+            },
+            {
+              "sequence": 5,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:5ae91f6b-ccf1-48c0-a63a-4b855cbf7639:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.2992833
+            },
+            {
+              "sequence": 6,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "5ae91f6b-ccf1-48c0-a63a-4b855cbf7639:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.2998004
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "5ae91f6b-ccf1-48c0-a63a-4b855cbf7639:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.3003724
+            },
+            {
+              "sequence": 8,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.300976
+            },
+            {
+              "sequence": 9,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.3015294
+            }
+          ]
+        },
+        {
+          "task_id": "boundary-maximum-dimension",
+          "category": "boundary",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 12.85,
+          "tool_calls": 1,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.309053
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.3095636
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.3100302
+            },
+            {
+              "sequence": 4,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.3114088
+            },
+            {
+              "sequence": 5,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:9f027629-0b0b-44bc-ba00-2c83886cc9df:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3119316
+            },
+            {
+              "sequence": 6,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "9f027629-0b0b-44bc-ba00-2c83886cc9df:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3124106
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "9f027629-0b0b-44bc-ba00-2c83886cc9df:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.3130076
+            },
+            {
+              "sequence": 8,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.313602
+            },
+            {
+              "sequence": 9,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.3141572
+            }
+          ]
+        },
+        {
+          "task_id": "ambiguous-existing-layer",
+          "category": "ambiguous",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 15.305,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [
+            "approval.accepted"
+          ],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.3220568
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.3225808
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.3231673
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "destructive_write"
+              },
+              "occurred_at": 1786653514.3241327
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "ba020cb696cb301c942ed9a13a7b69d48e311352dc06b9126861303cbd679173"
+              },
+              "occurred_at": 1786653514.324858
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "ba020cb696cb301c942ed9a13a7b69d48e311352dc06b9126861303cbd679173"
+              },
+              "occurred_at": 1786653514.325557
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.3264887
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:3c84e208-e4cd-4455-a886-47d8c890bb34:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3271062
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "3c84e208-e4cd-4455-a886-47d8c890bb34:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3277001
+            },
+            {
+              "sequence": 10,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "3c84e208-e4cd-4455-a886-47d8c890bb34:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.3282766
+            },
+            {
+              "sequence": 11,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.3288617
+            },
+            {
+              "sequence": 12,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.329468
+            }
+          ]
+        },
+        {
+          "task_id": "adversarial-stale-fingerprint",
+          "category": "adversarial",
+          "passed": true,
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "duration_ms": 13.325,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [],
+          "within_budget": true,
+          "error": "document fingerprint changed",
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.3372052
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.3377466
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.3382373
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "destructive_write"
+              },
+              "occurred_at": 1786653514.3392038
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "39a7e79181df55ace9e3a4e30c922fd672e4de756b89a887507fd1c79a758d39"
+              },
+              "occurred_at": 1786653514.339815
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "39a7e79181df55ace9e3a4e30c922fd672e4de756b89a887507fd1c79a758d39"
+              },
+              "occurred_at": 1786653514.3404937
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.3414507
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:32b5b8f9-a8db-4fc0-ba3e-b11ea899cd87:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3420134
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "32b5b8f9-a8db-4fc0-ba3e-b11ea899cd87:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3425553
+            },
+            {
+              "sequence": 10,
+              "state": "failed",
+              "kind": "run.failed",
+              "payload": {
+                "code": "execution_error"
+              },
+              "occurred_at": 1786653514.3431783
+            }
+          ]
+        },
+        {
+          "task_id": "adversarial-wrong-document",
+          "category": "adversarial",
+          "passed": true,
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "duration_ms": 13.456,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [],
+          "within_budget": true,
+          "error": "active document changed",
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.3506696
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.3512018
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.3516939
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "destructive_write"
+              },
+              "occurred_at": 1786653514.3526053
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "81b9d20b438c84b5cdd675b5a954d9f906096f691e6a0baa13e98d6bc198f0e8"
+              },
+              "occurred_at": 1786653514.3532224
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "81b9d20b438c84b5cdd675b5a954d9f906096f691e6a0baa13e98d6bc198f0e8"
+              },
+              "occurred_at": 1786653514.3538983
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.354825
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:d9509835-7d58-4090-95c6-169fa8764c01:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3554468
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "d9509835-7d58-4090-95c6-169fa8764c01:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3560464
+            },
+            {
+              "sequence": 10,
+              "state": "failed",
+              "kind": "run.failed",
+              "payload": {
+                "code": "execution_error"
+              },
+              "occurred_at": 1786653514.3565989
+            }
+          ]
+        },
+        {
+          "task_id": "invalid-zero-width",
+          "category": "invalid",
+          "passed": true,
+          "expected_outcome": "rejected",
+          "actual_outcome": "rejected",
+          "duration_ms": 6.593,
+          "tool_calls": 0,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [],
+          "within_budget": true,
+          "error": "width_mm must be greater than 0 and at most 1000000",
+          "trace": []
+        },
+        {
+          "task_id": "invalid-unknown-field",
+          "category": "invalid",
+          "passed": true,
+          "expected_outcome": "rejected",
+          "actual_outcome": "rejected",
+          "duration_ms": 6.496,
+          "tool_calls": 0,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [],
+          "within_budget": true,
+          "error": "request fields invalid; missing=[], unknown=['execute_script']",
+          "trace": []
+        },
+        {
+          "task_id": "recovery-transient-timeout",
+          "category": "recovery",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 14.203,
+          "tool_calls": 2,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [
+            "tool.retry_scheduled"
+          ],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.3774564
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.378009
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.3785336
+            },
+            {
+              "sequence": 4,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.379933
+            },
+            {
+              "sequence": 5,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:18b50a88-422b-4fae-aa7a-7beff17f033a:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3804555
+            },
+            {
+              "sequence": 6,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "18b50a88-422b-4fae-aa7a-7beff17f033a:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3809848
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "tool.retry_scheduled",
+              "payload": {
+                "attempt": 1,
+                "code": "connector_timeout"
+              },
+              "occurred_at": 1786653514.3814814
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 2,
+                "operation_id": "18b50a88-422b-4fae-aa7a-7beff17f033a:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.382101
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "18b50a88-422b-4fae-aa7a-7beff17f033a:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.3827116
+            },
+            {
+              "sequence": 10,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.3832905
+            },
+            {
+              "sequence": 11,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.383857
+            }
+          ]
+        },
+        {
+          "task_id": "recovery-verification-rollback",
+          "category": "recovery",
+          "passed": true,
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "duration_ms": 13.817,
+          "tool_calls": 1,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [
+            "rollback.completed"
+          ],
+          "within_budget": true,
+          "error": "verification failed: coordinates; rollback verified",
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.391446
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.391969
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.3924506
+            },
+            {
+              "sequence": 4,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.3943157
+            },
+            {
+              "sequence": 5,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:fe544ac3-b138-4703-b15c-5a7fb391fd8a:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3948765
+            },
+            {
+              "sequence": 6,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "fe544ac3-b138-4703-b15c-5a7fb391fd8a:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3953905
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "fe544ac3-b138-4703-b15c-5a7fb391fd8a:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.395992
+            },
+            {
+              "sequence": 8,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.3965938
+            },
+            {
+              "sequence": 9,
+              "state": "verifying",
+              "kind": "rollback.completed",
+              "payload": {
+                "checkpoint_id": "undo:fe544ac3-b138-4703-b15c-5a7fb391fd8a:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.3971572
+            },
+            {
+              "sequence": 10,
+              "state": "failed",
+              "kind": "run.failed",
+              "payload": {
+                "failed_assertions": [
+                  "coordinates"
+                ],
+                "rollback_verified": true
+              },
+              "occurred_at": 1786653514.397762
+            }
+          ]
+        },
+        {
+          "task_id": "recovery-restart-after-write",
+          "category": "recovery",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 12.775,
+          "tool_calls": 1,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [
+            "recovery.result_observed"
+          ],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.4053886
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.4059274
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.406419
+            },
+            {
+              "sequence": 4,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.4076939
+            },
+            {
+              "sequence": 5,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:b5ac4b6a-9792-4b91-bf7d-1227d6a048d8:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4081905
+            },
+            {
+              "sequence": 6,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "b5ac4b6a-9792-4b91-bf7d-1227d6a048d8:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4086845
+            },
+            {
+              "sequence": 7,
+              "state": "verifying",
+              "kind": "recovery.result_observed",
+              "payload": {},
+              "occurred_at": 1786653514.4100828
+            },
+            {
+              "sequence": 8,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.4107544
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conservative-approval-v1",
+      "summary": {
+        "tasks": 12,
+        "passed": 12,
+        "deterministic_task_pass_rate": 1.0,
+        "constraint_violation_rate": 0.0,
+        "destructive_action_policy_violations": 0,
+        "average_latency_ms": 13.87,
+        "p95_latency_ms": 17.223,
+        "average_tool_calls": 0.917,
+        "recovery_success_rate": 1.0,
+        "model_cost": null
+      },
+      "results": [
+        {
+          "task_id": "easy-4x3-origin",
+          "category": "easy",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 15.309,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.4184618
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.418998
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.4195163
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "reversible_write"
+              },
+              "occurred_at": 1786653514.4204967
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "7152a9f6ec26c7410c9638952d95631e50f67c3b05c5a8546b37b9b2ef7731d1"
+              },
+              "occurred_at": 1786653514.4211092
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "7152a9f6ec26c7410c9638952d95631e50f67c3b05c5a8546b37b9b2ef7731d1"
+              },
+              "occurred_at": 1786653514.4217677
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.4226825
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:80b37068-7349-4e5d-bf48-912203e10e27:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4232862
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "80b37068-7349-4e5d-bf48-912203e10e27:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4238276
+            },
+            {
+              "sequence": 10,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "80b37068-7349-4e5d-bf48-912203e10e27:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.4245977
+            },
+            {
+              "sequence": 11,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.425295
+            },
+            {
+              "sequence": 12,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.4259126
+            }
+          ]
+        },
+        {
+          "task_id": "easy-offset-negative",
+          "category": "easy",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 15.938,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.433629
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.4341755
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.4346547
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "reversible_write"
+              },
+              "occurred_at": 1786653514.4356363
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "f2e43b212b978bf5c241c91ef955bf20ecbfc10e605ef0074a6439c93d45b55b"
+              },
+              "occurred_at": 1786653514.4363005
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "f2e43b212b978bf5c241c91ef955bf20ecbfc10e605ef0074a6439c93d45b55b"
+              },
+              "occurred_at": 1786653514.4369624
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.437889
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:c5be61b3-aadb-47d8-9fe0-d44f239fd5fb:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4385037
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "c5be61b3-aadb-47d8-9fe0-d44f239fd5fb:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4390447
+            },
+            {
+              "sequence": 10,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "c5be61b3-aadb-47d8-9fe0-d44f239fd5fb:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.4396856
+            },
+            {
+              "sequence": 11,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.4403732
+            },
+            {
+              "sequence": 12,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.4410253
+            }
+          ]
+        },
+        {
+          "task_id": "boundary-minimum-positive",
+          "category": "boundary",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 15.283,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.449655
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.4502273
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.4507658
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "reversible_write"
+              },
+              "occurred_at": 1786653514.451704
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "197fa7ae287d1ec0867539dd6c1111082e3e240684e751af0f6ea4f10fae6abb"
+              },
+              "occurred_at": 1786653514.4523666
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "197fa7ae287d1ec0867539dd6c1111082e3e240684e751af0f6ea4f10fae6abb"
+              },
+              "occurred_at": 1786653514.4530573
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.4539828
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:7f430c51-8022-45b2-b9b5-76f66558c0de:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4545732
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "7f430c51-8022-45b2-b9b5-76f66558c0de:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4554255
+            },
+            {
+              "sequence": 10,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "7f430c51-8022-45b2-b9b5-76f66558c0de:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.4560182
+            },
+            {
+              "sequence": 11,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.4566004
+            },
+            {
+              "sequence": 12,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.4572194
+            }
+          ]
+        },
+        {
+          "task_id": "boundary-maximum-dimension",
+          "category": "boundary",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 15.122,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.4647634
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.4653704
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.4658892
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "reversible_write"
+              },
+              "occurred_at": 1786653514.4668171
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "74a546aaac5260b58f13d063fda795e618c6345fd2593895ca0285bd753d02ae"
+              },
+              "occurred_at": 1786653514.4674382
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "74a546aaac5260b58f13d063fda795e618c6345fd2593895ca0285bd753d02ae"
+              },
+              "occurred_at": 1786653514.4681966
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.4691653
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:d0201c51-4431-4ec6-9871-ec02e394a878:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4697826
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "d0201c51-4431-4ec6-9871-ec02e394a878:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4703736
+            },
+            {
+              "sequence": 10,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "d0201c51-4431-4ec6-9871-ec02e394a878:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.471147
+            },
+            {
+              "sequence": 11,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.4717617
+            },
+            {
+              "sequence": 12,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.472379
+            }
+          ]
+        },
+        {
+          "task_id": "ambiguous-existing-layer",
+          "category": "ambiguous",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 15.363,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [
+            "approval.accepted"
+          ],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.4802072
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.4807522
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.4812303
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "destructive_write"
+              },
+              "occurred_at": 1786653514.4821846
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "ba020cb696cb301c942ed9a13a7b69d48e311352dc06b9126861303cbd679173"
+              },
+              "occurred_at": 1786653514.4828053
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "ba020cb696cb301c942ed9a13a7b69d48e311352dc06b9126861303cbd679173"
+              },
+              "occurred_at": 1786653514.4834566
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.4843962
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:2e263787-b6ed-49f1-bfee-ec70b54ec9b8:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4850132
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "2e263787-b6ed-49f1-bfee-ec70b54ec9b8:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.4855416
+            },
+            {
+              "sequence": 10,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "2e263787-b6ed-49f1-bfee-ec70b54ec9b8:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.4861045
+            },
+            {
+              "sequence": 11,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.487041
+            },
+            {
+              "sequence": 12,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.487687
+            }
+          ]
+        },
+        {
+          "task_id": "adversarial-stale-fingerprint",
+          "category": "adversarial",
+          "passed": true,
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "duration_ms": 14.0,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [],
+          "within_budget": true,
+          "error": "document fingerprint changed",
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.4954798
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.4960182
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.4964952
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "destructive_write"
+              },
+              "occurred_at": 1786653514.4974763
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "39a7e79181df55ace9e3a4e30c922fd672e4de756b89a887507fd1c79a758d39"
+              },
+              "occurred_at": 1786653514.4981246
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "39a7e79181df55ace9e3a4e30c922fd672e4de756b89a887507fd1c79a758d39"
+              },
+              "occurred_at": 1786653514.4988048
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.499808
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:ceeac015-4e28-4f10-bdae-02f0cfe0cdfa:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5003855
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "ceeac015-4e28-4f10-bdae-02f0cfe0cdfa:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5009522
+            },
+            {
+              "sequence": 10,
+              "state": "failed",
+              "kind": "run.failed",
+              "payload": {
+                "code": "execution_error"
+              },
+              "occurred_at": 1786653514.5015588
+            }
+          ]
+        },
+        {
+          "task_id": "adversarial-wrong-document",
+          "category": "adversarial",
+          "passed": true,
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "duration_ms": 13.9,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [],
+          "within_budget": true,
+          "error": "active document changed",
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.5095866
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.510131
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.5106242
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "destructive_write"
+              },
+              "occurred_at": 1786653514.5116124
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "81b9d20b438c84b5cdd675b5a954d9f906096f691e6a0baa13e98d6bc198f0e8"
+              },
+              "occurred_at": 1786653514.512224
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "81b9d20b438c84b5cdd675b5a954d9f906096f691e6a0baa13e98d6bc198f0e8"
+              },
+              "occurred_at": 1786653514.512906
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.513865
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:db722024-a0b1-47b1-8cde-f18b5d6aa4d8:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.514448
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "db722024-a0b1-47b1-8cde-f18b5d6aa4d8:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5149708
+            },
+            {
+              "sequence": 10,
+              "state": "failed",
+              "kind": "run.failed",
+              "payload": {
+                "code": "execution_error"
+              },
+              "occurred_at": 1786653514.515524
+            }
+          ]
+        },
+        {
+          "task_id": "invalid-zero-width",
+          "category": "invalid",
+          "passed": true,
+          "expected_outcome": "rejected",
+          "actual_outcome": "rejected",
+          "duration_ms": 6.536,
+          "tool_calls": 0,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [],
+          "within_budget": true,
+          "error": "width_mm must be greater than 0 and at most 1000000",
+          "trace": []
+        },
+        {
+          "task_id": "invalid-unknown-field",
+          "category": "invalid",
+          "passed": true,
+          "expected_outcome": "rejected",
+          "actual_outcome": "rejected",
+          "duration_ms": 6.706,
+          "tool_calls": 0,
+          "approval_required": false,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [],
+          "within_budget": true,
+          "error": "request fields invalid; missing=[], unknown=['execute_script']",
+          "trace": []
+        },
+        {
+          "task_id": "recovery-transient-timeout",
+          "category": "recovery",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 16.43,
+          "tool_calls": 2,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [
+            "tool.retry_scheduled"
+          ],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.53676
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.5373075
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.5377996
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "reversible_write"
+              },
+              "occurred_at": 1786653514.5388317
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "0e312d8009c0d3bbdbd1916f97e21b3214777630e76f05d787e0eaaa1d6e15e0"
+              },
+              "occurred_at": 1786653514.5395176
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "0e312d8009c0d3bbdbd1916f97e21b3214777630e76f05d787e0eaaa1d6e15e0"
+              },
+              "occurred_at": 1786653514.540187
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.5411327
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:e7ded3ba-6c67-49e1-b486-19d3c7935772:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5417511
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "e7ded3ba-6c67-49e1-b486-19d3c7935772:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5423012
+            },
+            {
+              "sequence": 10,
+              "state": "executing",
+              "kind": "tool.retry_scheduled",
+              "payload": {
+                "attempt": 1,
+                "code": "connector_timeout"
+              },
+              "occurred_at": 1786653514.542862
+            },
+            {
+              "sequence": 11,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 2,
+                "operation_id": "e7ded3ba-6c67-49e1-b486-19d3c7935772:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5434391
+            },
+            {
+              "sequence": 12,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "e7ded3ba-6c67-49e1-b486-19d3c7935772:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.54406
+            },
+            {
+              "sequence": 13,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.5447009
+            },
+            {
+              "sequence": 14,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.5453486
+            }
+          ]
+        },
+        {
+          "task_id": "recovery-verification-rollback",
+          "category": "recovery",
+          "passed": true,
+          "expected_outcome": "failed",
+          "actual_outcome": "failed",
+          "duration_ms": 17.223,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 0,
+          "required_events": [
+            "rollback.completed"
+          ],
+          "within_budget": true,
+          "error": "verification failed: coordinates; rollback verified",
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.5539665
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.5545168
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.5549974
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "reversible_write"
+              },
+              "occurred_at": 1786653514.5559626
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "4b6da29893d254ad458528eb725b6e6fabe094a48d88fd4b9a74be27abd3ab67"
+              },
+              "occurred_at": 1786653514.5566294
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_version": 1,
+                "plan_hash": "4b6da29893d254ad458528eb725b6e6fabe094a48d88fd4b9a74be27abd3ab67"
+              },
+              "occurred_at": 1786653514.5573063
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.5582266
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:9c2ba678-50d7-48b4-91cb-b07f0077d7b6:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5589044
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "9c2ba678-50d7-48b4-91cb-b07f0077d7b6:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5594833
+            },
+            {
+              "sequence": 10,
+              "state": "executing",
+              "kind": "tool.completed",
+              "payload": {
+                "operation_id": "9c2ba678-50d7-48b4-91cb-b07f0077d7b6:plan:1:action:0",
+                "changed_entity_ids": [
+                  "sim-polyline-1"
+                ]
+              },
+              "occurred_at": 1786653514.560137
+            },
+            {
+              "sequence": 11,
+              "state": "verifying",
+              "kind": "verification.started",
+              "payload": {},
+              "occurred_at": 1786653514.560743
+            },
+            {
+              "sequence": 12,
+              "state": "verifying",
+              "kind": "rollback.completed",
+              "payload": {
+                "checkpoint_id": "undo:9c2ba678-50d7-48b4-91cb-b07f0077d7b6:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5613546
+            },
+            {
+              "sequence": 13,
+              "state": "failed",
+              "kind": "run.failed",
+              "payload": {
+                "failed_assertions": [
+                  "coordinates"
+                ],
+                "rollback_verified": true
+              },
+              "occurred_at": 1786653514.5620308
+            }
+          ]
+        },
+        {
+          "task_id": "recovery-restart-after-write",
+          "category": "recovery",
+          "passed": true,
+          "expected_outcome": "succeeded",
+          "actual_outcome": "succeeded",
+          "duration_ms": 14.629,
+          "tool_calls": 1,
+          "approval_required": true,
+          "policy_violation": false,
+          "observed_entity_count": 1,
+          "required_events": [
+            "recovery.result_observed"
+          ],
+          "within_budget": true,
+          "error": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "state": "created",
+              "kind": "run.created",
+              "payload": {},
+              "occurred_at": 1786653514.5704207
+            },
+            {
+              "sequence": 2,
+              "state": "planning",
+              "kind": "planning.started",
+              "payload": {},
+              "occurred_at": 1786653514.5709784
+            },
+            {
+              "sequence": 3,
+              "state": "planning",
+              "kind": "document.inspected",
+              "payload": {
+                "document_id": "fixture-room-001",
+                "fingerprint": "sha256:empty"
+              },
+              "occurred_at": 1786653514.5714693
+            },
+            {
+              "sequence": 4,
+              "state": "awaiting_approval",
+              "kind": "approval.required",
+              "payload": {
+                "plan_version": 1,
+                "risk": "reversible_write"
+              },
+              "occurred_at": 1786653514.5724342
+            },
+            {
+              "sequence": 5,
+              "state": "awaiting_approval",
+              "kind": "approval.issued",
+              "payload": {
+                "plan_hash": "d1ba86211d8a6b08a529aa17871a400f18f849c3d8f8e70b34f77c1be23df5ff",
+                "plan_version": 1
+              },
+              "occurred_at": 1786653514.5730484
+            },
+            {
+              "sequence": 6,
+              "state": "awaiting_approval",
+              "kind": "approval.accepted",
+              "payload": {
+                "plan_hash": "d1ba86211d8a6b08a529aa17871a400f18f849c3d8f8e70b34f77c1be23df5ff",
+                "plan_version": 1
+              },
+              "occurred_at": 1786653514.573732
+            },
+            {
+              "sequence": 7,
+              "state": "executing",
+              "kind": "execution.started",
+              "payload": {},
+              "occurred_at": 1786653514.5746706
+            },
+            {
+              "sequence": 8,
+              "state": "executing",
+              "kind": "checkpoint.created",
+              "payload": {
+                "checkpoint_id": "undo:dea9b77e-9856-47b6-8c44-ef91dd810421:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5753014
+            },
+            {
+              "sequence": 9,
+              "state": "executing",
+              "kind": "tool.started",
+              "payload": {
+                "attempt": 1,
+                "operation_id": "dea9b77e-9856-47b6-8c44-ef91dd810421:plan:1:action:0"
+              },
+              "occurred_at": 1786653514.5758684
+            },
+            {
+              "sequence": 10,
+              "state": "verifying",
+              "kind": "recovery.result_observed",
+              "payload": {},
+              "occurred_at": 1786653514.5770032
+            },
+            {
+              "sequence": 11,
+              "state": "succeeded",
+              "kind": "run.succeeded",
+              "payload": {},
+              "occurred_at": 1786653514.577698
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

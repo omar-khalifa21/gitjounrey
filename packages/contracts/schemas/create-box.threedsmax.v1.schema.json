@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archos.local/schemas/create-box.threedsmax.v1.schema.json",
+  "title": "Create 3ds Max box request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["objective", "scene_id", "expected_fingerprint", "name", "position", "width_mm", "depth_mm", "height_mm"],
+  "properties": {
+    "objective": {"type": "string", "minLength": 1, "maxLength": 500},
+    "scene_id": {"type": "string", "minLength": 1, "maxLength": 255},
+    "expected_fingerprint": {"type": "string", "minLength": 1, "maxLength": 255},
+    "name": {"type": "string", "minLength": 1, "maxLength": 255},
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "z": {"type": "number"}}
+    },
+    "width_mm": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000000},
+    "depth_mm": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000000},
+    "height_mm": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000000}
+  }
+}

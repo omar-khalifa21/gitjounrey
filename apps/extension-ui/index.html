@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchOS local room-boundary demo</title>
+    <style>
+      body { font: 16px/1.5 system-ui; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #172026; }
+      form { display: grid; gap: .75rem; grid-template-columns: repeat(2, 1fr); }
+      label { display: grid; gap: .25rem; }
+      label:first-child, button { grid-column: 1 / -1; }
+      input, button { font: inherit; padding: .6rem; }
+      .warning { padding: .75rem; background: #fff4ce; border-left: 4px solid #997000; }
+      #run-output { margin-top: 1.5rem; }
+      pre { overflow: auto; background: #f4f6f8; padding: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>ArchOS room-boundary trace</h1>
+    <p class="warning">Local contract simulator only. This page does not connect to AutoCAD.</p>
+    <form id="room-form">
+      <label>Objective <input name="objective" value="Create a 4 m by 3 m room boundary" required /></label>
+      <label>Width (mm) <input name="width_mm" type="number" value="4000" min="1" required /></label>
+      <label>Depth (mm) <input name="depth_mm" type="number" value="3000" min="1" required /></label>
+      <label>Origin X <input name="origin_x" type="number" value="100" required /></label>
+      <label>Origin Y <input name="origin_y" type="number" value="200" required /></label>
+      <label>Layer <input name="layer" value="A-WALL-NEW" required /></label>
+      <button type="submit">Plan, execute, and verify</button>
+    </form>
+    <section id="run-output" aria-live="polite"></section>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>

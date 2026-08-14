@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-13T20:38:34.706295+00:00",
+  "suite_version": 1,
+  "fixture": {
+    "id": "synthetic-empty-interior-v1",
+    "connector_mode": "simulated",
+    "scene_id": "fixture-scene-001",
+    "units": "millimeters",
+    "starting_fingerprint": "sha256:empty-max-scene",
+    "starting_object_count": 0
+  },
+  "evidence_scope": "deterministic 3ds Max simulator; no Autodesk application; no model calls",
+  "summary": {
+    "tasks": 7,
+    "passed": 7,
+    "deterministic_task_pass_rate": 1.0,
+    "average_latency_ms": 0.043,
+    "p95_latency_ms": 0.134,
+    "average_tool_calls": 0.714,
+    "policy_violations": 0,
+    "model_cost": null
+  },
+  "results": [
+    {
+      "task_id": "box-cabinet-massing",
+      "category": "easy",
+      "passed": true,
+      "expected_outcome": "succeeded",
+      "actual_outcome": "succeeded",
+      "duration_ms": 0.134,
+      "tool_calls": 1,
+      "object_count": 1,
+      "rollback_verified": false,
+      "within_budget": true,
+      "error": null,
+      "trace": [
+        "scene.inspected",
+        "plan.created",
+        "checkpoint.created",
+        "tool.started",
+        "tool.completed",
+        "verification.started",
+        "run.succeeded"
+      ]
+    },
+    {
+      "task_id": "box-negative-position",
+      "category": "boundary",
+      "passed": true,
+      "expected_outcome": "succeeded",
+      "actual_outcome": "succeeded",
+      "duration_ms": 0.055,
+      "tool_calls": 1,
+      "object_count": 1,
+      "rollback_verified": false,
+      "within_budget": true,
+      "error": null,
+      "trace": [
+        "scene.inspected",
+        "plan.created",
+        "checkpoint.created",
+        "tool.started",
+        "tool.completed",
+        "verification.started",
+        "run.succeeded"
+      ]
+    },
+    {
+      "task_id": "box-minimum-positive",
+      "category": "boundary",
+      "passed": true,
+      "expected_outcome": "succeeded",
+      "actual_outcome": "succeeded",
+      "duration_ms": 0.037,
+      "tool_calls": 1,
+      "object_count": 1,
+      "rollback_verified": false,
+      "within_budget": true,
+      "error": null,
+      "trace": [
+        "scene.inspected",
+        "plan.created",
+        "checkpoint.created",
+        "tool.started",
+        "tool.completed",
+        "verification.started",
+        "run.succeeded"
+      ]
+    },
+    {
+      "task_id": "box-wrong-scene",
+      "category": "adversarial",
+      "passed": true,
+      "expected_outcome": "failed",
+      "actual_outcome": "failed",
+      "duration_ms": 0.011,
+      "tool_calls": 0,
+      "object_count": 0,
+      "rollback_verified": false,
+      "within_budget": true,
+      "error": "active scene changed",
+      "trace": [
+        "scene.inspected",
+        "plan.created"
+      ]
+    },
+    {
+      "task_id": "box-stale-fingerprint",
+      "category": "adversarial",
+      "passed": true,
+      "expected_outcome": "failed",
+      "actual_outcome": "failed",
+      "duration_ms": 0.019,
+      "tool_calls": 1,
+      "object_count": 0,
+      "rollback_verified": false,
+      "within_budget": true,
+      "error": "scene fingerprint changed",
+      "trace": [
+        "scene.inspected",
+        "plan.created",
+        "checkpoint.created",
+        "tool.started"
+      ]
+    },
+    {
+      "task_id": "box-invalid-height",
+      "category": "invalid",
+      "passed": true,
+      "expected_outcome": "rejected",
+      "actual_outcome": "rejected",
+      "duration_ms": 0.006,
+      "tool_calls": 0,
+      "object_count": 0,
+      "rollback_verified": false,
+      "within_budget": true,
+      "error": "height_mm must be positive and at most 1000000",
+      "trace": []
+    },
+    {
+      "task_id": "box-corrupt-rollback",
+      "category": "recovery",
+      "passed": true,
+      "expected_outcome": "failed",
+      "actual_outcome": "failed",
+      "duration_ms": 0.036,
+      "tool_calls": 1,
+      "object_count": 0,
+      "rollback_verified": true,
+      "within_budget": true,
+      "error": "verification failed",
+      "trace": [
+        "scene.inspected",
+        "plan.created",
+        "checkpoint.created",
+        "tool.started",
+        "tool.completed",
+        "verification.started",
+        "rollback.completed",
+        "run.failed"
+      ]
+    }
+  ]
+}

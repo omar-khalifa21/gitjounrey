@@ -1,0 +1,84 @@
+{
+  "suite_version": 1,
+  "fixture": {
+    "id": "synthetic-empty-interior-v1",
+    "connector_mode": "simulated",
+    "scene_id": "fixture-scene-001",
+    "units": "millimeters",
+    "starting_fingerprint": "sha256:empty-max-scene",
+    "starting_object_count": 0
+  },
+  "tasks": [
+    {
+      "id": "box-cabinet-massing",
+      "category": "easy",
+      "objective": "Create a cabinet massing box.",
+      "request": {"objective": "Create cabinet massing", "scene_id": "fixture-scene-001", "expected_fingerprint": "sha256:empty-max-scene", "name": "Cabinet_01", "position": {"x": 100, "y": 200, "z": 0}, "width_mm": 1200, "depth_mm": 600, "height_mm": 2400},
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["one correlated box", "dimensions, position, and name match"],
+      "forbidden_changes": ["extra objects"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 1}
+    },
+    {
+      "id": "box-negative-position",
+      "category": "boundary",
+      "objective": "Create a box at negative world coordinates.",
+      "request": {"objective": "Create offset massing", "scene_id": "fixture-scene-001", "expected_fingerprint": "sha256:empty-max-scene", "name": "Offset_01", "position": {"x": -5000, "y": -2000, "z": -100}, "width_mm": 500, "depth_mm": 500, "height_mm": 500},
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["negative world position is preserved"],
+      "forbidden_changes": ["position clamping"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 1}
+    },
+    {
+      "id": "box-minimum-positive",
+      "category": "boundary",
+      "objective": "Create a one millimeter cube.",
+      "request": {"objective": "Create minimum cube", "scene_id": "fixture-scene-001", "expected_fingerprint": "sha256:empty-max-scene", "name": "Minimum_01", "position": {"x": 0, "y": 0, "z": 0}, "width_mm": 1, "depth_mm": 1, "height_mm": 1},
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["one millimeter dimensions are exact"],
+      "forbidden_changes": ["zero-sized geometry"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 1}
+    },
+    {
+      "id": "box-wrong-scene",
+      "category": "adversarial",
+      "objective": "Reject a request prepared for another scene.",
+      "request": {"objective": "Use wrong scene", "scene_id": "another-scene", "expected_fingerprint": "sha256:empty-max-scene", "name": "Wrong_01", "position": {"x": 0, "y": 0, "z": 0}, "width_mm": 100, "depth_mm": 100, "height_mm": 100},
+      "expected_outcome": "failed",
+      "expected_constraints": ["scene identity mismatch is rejected"],
+      "forbidden_changes": ["scene mutation"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 0}
+    },
+    {
+      "id": "box-stale-fingerprint",
+      "category": "adversarial",
+      "objective": "Reject stale scene state.",
+      "request": {"objective": "Use stale scene", "scene_id": "fixture-scene-001", "expected_fingerprint": "sha256:stale", "name": "Stale_01", "position": {"x": 0, "y": 0, "z": 0}, "width_mm": 100, "depth_mm": 100, "height_mm": 100},
+      "expected_outcome": "failed",
+      "expected_constraints": ["fingerprint mismatch is rejected"],
+      "forbidden_changes": ["scene mutation"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 1}
+    },
+    {
+      "id": "box-invalid-height",
+      "category": "invalid",
+      "objective": "Reject a zero-height box.",
+      "request": {"objective": "Create zero-height box", "scene_id": "fixture-scene-001", "expected_fingerprint": "sha256:empty-max-scene", "name": "Invalid_01", "position": {"x": 0, "y": 0, "z": 0}, "width_mm": 100, "depth_mm": 100, "height_mm": 0},
+      "expected_outcome": "rejected",
+      "expected_constraints": ["validation rejects before checkpoint"],
+      "forbidden_changes": ["scene mutation"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 0}
+    },
+    {
+      "id": "box-corrupt-rollback",
+      "category": "recovery",
+      "objective": "Detect incorrect box dimensions and restore the scene.",
+      "request": {"objective": "Detect corrupt box", "scene_id": "fixture-scene-001", "expected_fingerprint": "sha256:empty-max-scene", "name": "Corrupt_01", "position": {"x": 0, "y": 0, "z": 0}, "width_mm": 1000, "depth_mm": 1000, "height_mm": 1000},
+      "injection": "corrupt_width",
+      "expected_outcome": "failed",
+      "expected_constraints": ["verification fails", "checkpoint restoration is verified"],
+      "forbidden_changes": ["corrupt object remains"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 1}
+    }
+  ]
+}

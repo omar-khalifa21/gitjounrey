@@ -1,0 +1,12 @@
+{
+  "name": "@archos/extension-ui",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2"
+  }
+}

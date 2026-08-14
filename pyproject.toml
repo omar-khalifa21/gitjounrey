@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archos-orchestrator"
+version = "0.1.0"
+description = "Safety-oriented orchestration core for ArchOS"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+
+[project.scripts]
+archos = "archos.api:main"
+
+[tool.setuptools]
+package-dir = {"" = "apps/orchestrator/src"}
+
+[tool.setuptools.packages.find]
+where = ["apps/orchestrator/src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["apps/orchestrator/src", "connectors", "packages/evals/run.py", "packages/evals/run_threedsmax.py", "tests"]

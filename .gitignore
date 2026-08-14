@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local runtime data and secrets
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-journal
+*.log
+
+# Autodesk and generated design files
+*.dwg
+*.dxf
+*.bak
+*.sv$
+*.max
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Evaluation output (raw committed fixtures live under packages/evals/fixtures)
+artifacts/

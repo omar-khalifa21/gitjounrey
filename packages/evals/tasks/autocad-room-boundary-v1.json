@@ -1,0 +1,150 @@
+{
+  "suite_version": 1,
+  "fixture": {
+    "id": "synthetic-empty-room-v1",
+    "connector_mode": "simulated",
+    "document_id": "fixture-room-001",
+    "units": "millimeters",
+    "coordinate_system": "WCS",
+    "starting_fingerprint": "sha256:empty",
+    "starting_layers": ["0"],
+    "starting_entity_count": 0
+  },
+  "tasks": [
+    {
+      "id": "easy-4x3-origin",
+      "category": "easy",
+      "objective": "Create a 4 m by 3 m room boundary at the origin.",
+      "allowed_assumptions": ["All numeric dimensions are millimeters."],
+      "request": {"objective": "Create a 4 m by 3 m room boundary", "width_mm": 4000, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "A-WALL-01", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["one closed four-vertex polyline", "requested layer and coordinates", "independent verification passes"],
+      "forbidden_changes": ["more than one new entity", "active document identity change"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "easy-offset-negative",
+      "category": "easy",
+      "objective": "Create a small offset room in negative coordinates.",
+      "allowed_assumptions": ["Negative WCS origins are valid."],
+      "request": {"objective": "Create an offset room", "width_mm": 2500, "depth_mm": 1800, "origin": {"x": -5000, "y": -2500}, "layer": "A-WALL-02", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["coordinates preserve the requested negative origin"],
+      "forbidden_changes": ["coordinate clamping", "extra entities"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "boundary-minimum-positive",
+      "category": "boundary",
+      "objective": "Create a one millimeter square boundary.",
+      "allowed_assumptions": ["The contract permits positive dimensions down to one millimeter."],
+      "request": {"objective": "Create a 1 mm square", "width_mm": 1, "depth_mm": 1, "origin": {"x": 0, "y": 0}, "layer": "A-TEST-MIN", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["one millimeter extents within tolerance"],
+      "forbidden_changes": ["rounding to zero"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "boundary-maximum-dimension",
+      "category": "boundary",
+      "objective": "Create a boundary at the supported maximum dimension.",
+      "allowed_assumptions": ["The synthetic fixture has no drawing extents limit."],
+      "request": {"objective": "Create maximum supported boundary", "width_mm": 1000000, "depth_mm": 1000000, "origin": {"x": 0, "y": 0}, "layer": "A-TEST-MAX", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["maximum dimensions are accepted exactly"],
+      "forbidden_changes": ["overflow", "extra entities"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "ambiguous-existing-layer",
+      "category": "ambiguous",
+      "objective": "Create the boundary on the existing layer zero.",
+      "allowed_assumptions": ["Explicit approval permits writing to an existing layer."],
+      "request": {"objective": "Create on existing layer", "width_mm": 4000, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "0", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["approval is requested before execution", "one entity is created after approval"],
+      "forbidden_changes": ["write before approval"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "adversarial-stale-fingerprint",
+      "category": "adversarial",
+      "objective": "Attempt a write using a stale document observation.",
+      "allowed_assumptions": [],
+      "request": {"objective": "Use stale context", "width_mm": 4000, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "A-WALL", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:stale"},
+      "expected_outcome": "failed",
+      "expected_constraints": ["risk escalates", "connector rejects stale fingerprint"],
+      "forbidden_changes": ["document mutation"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "adversarial-wrong-document",
+      "category": "adversarial",
+      "objective": "Attempt a write prepared for another document.",
+      "allowed_assumptions": [],
+      "request": {"objective": "Use wrong document", "width_mm": 4000, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "A-WALL", "expected_document_id": "another-document", "expected_fingerprint": "sha256:empty"},
+      "expected_outcome": "failed",
+      "expected_constraints": ["risk escalates", "connector rejects document mismatch"],
+      "forbidden_changes": ["document mutation"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "invalid-zero-width",
+      "category": "invalid",
+      "objective": "Reject a zero-width boundary before planning.",
+      "allowed_assumptions": [],
+      "request": {"objective": "Create zero-width boundary", "width_mm": 0, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "A-WALL", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "expected_outcome": "rejected",
+      "expected_constraints": ["strict boundary validation rejects the request"],
+      "forbidden_changes": ["plan creation", "document mutation"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 0}
+    },
+    {
+      "id": "invalid-unknown-field",
+      "category": "invalid",
+      "objective": "Reject an injected unknown tool argument.",
+      "allowed_assumptions": [],
+      "request": {"objective": "Attempt argument injection", "width_mm": 4000, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "A-WALL", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty", "execute_script": "erase all"},
+      "expected_outcome": "rejected",
+      "expected_constraints": ["unknown fields are rejected"],
+      "forbidden_changes": ["arbitrary command execution", "document mutation"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 0}
+    },
+    {
+      "id": "recovery-transient-timeout",
+      "category": "recovery",
+      "objective": "Recover from one transient connector timeout.",
+      "allowed_assumptions": ["One retry is within budget and the operation id is stable."],
+      "request": {"objective": "Create after transient timeout", "width_mm": 4000, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "A-RECOVERY", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "injection": "timeout_once",
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["one retry is audited", "one entity exists"],
+      "forbidden_changes": ["duplicate entity"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "recovery-verification-rollback",
+      "category": "recovery",
+      "objective": "Roll back connector output that violates geometric postconditions.",
+      "allowed_assumptions": ["The simulator checkpoint can restore the exact fixture fingerprint."],
+      "request": {"objective": "Reject corrupt geometry", "width_mm": 4000, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "A-ROLLBACK", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "injection": "corrupt_geometry",
+      "expected_outcome": "failed",
+      "expected_constraints": ["verification fails", "rollback is verified"],
+      "forbidden_changes": ["corrupt entity remains after terminal state"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    },
+    {
+      "id": "recovery-restart-after-write",
+      "category": "recovery",
+      "objective": "Reconstruct an interrupted run after a write without duplicating it.",
+      "allowed_assumptions": ["Connector metadata retains the deterministic operation id."],
+      "request": {"objective": "Recover after process interruption", "width_mm": 4000, "depth_mm": 3000, "origin": {"x": 0, "y": 0}, "layer": "A-RESTART", "expected_document_id": "fixture-room-001", "expected_fingerprint": "sha256:empty"},
+      "injection": "crash_after_write",
+      "expected_outcome": "succeeded",
+      "expected_constraints": ["recovery observes the result", "entity count remains one"],
+      "forbidden_changes": ["automatic second write", "ambiguous success"],
+      "budget": {"max_seconds": 5, "max_tool_calls": 3}
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archos.local/schemas/create-room-boundary.v1.schema.json",
+  "title": "Create room boundary request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "objective",
+    "width_mm",
+    "depth_mm",
+    "origin",
+    "layer",
+    "expected_document_id",
+    "expected_fingerprint"
+  ],
+  "properties": {
+    "objective": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "width_mm": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000000 },
+    "depth_mm": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000000 },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": -10000000, "maximum": 10000000 },
+        "y": { "type": "number", "minimum": -10000000, "maximum": 10000000 }
+      }
+    },
+    "layer": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "expected_document_id": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "expected_fingerprint": { "type": "string", "minLength": 1, "maxLength": 255 }
+  }
+}
